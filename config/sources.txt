@@ -5,17 +5,8 @@ https://i.mjh.nz/Roku/all.xml
 https://i.mjh.nz/PlutoTV/all.xml
 @env:CHSN_EPG_URL
 https://github.com/BuddyChewChew/xumo-playlist-generator/raw/refs/heads/main/playlists/xumo_epg.xml.gz
-https://www.open-epg.com/files/dominican1.xml
 https://www.open-epg.com/files/canada.xml
-https://www.open-epg.com/files/bolivia1.xml
-https://www.open-epg.com/files/elsalvador1.xml
-https://www.open-epg.com/files/korea1.xml
-https://www.open-epg.com/files/malaysia2.xml
-https://www.open-epg.com/files/mexico1.xml
-https://www.open-epg.com/files/mexico2.xml
 https://www.open-epg.com/files/peru.xml
-https://www.open-epg.com/files/spain1.xml
-https://www.open-epg.com/files/venezuela1.xml
 https://github.com/ehzzzd/ETV/raw/refs/heads/main/EPG/ETVGUIDE.xml
 https://github.com/ehzzzd/etvg3bu/raw/refs/heads/main/epg.xml.gz
 https://github.com/ehzzzd/etvg2bu/raw/refs/heads/main/guide.xml
