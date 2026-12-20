@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import gzip
+import json
 import os
 import shutil
 import tempfile
@@ -160,6 +161,99 @@ def append_file(source: Path, destination) -> None:
         shutil.copyfileobj(handle, destination)
 
 
+def child_text(element: ET.Element, name: str) -> str:
+    for child in element:
+        if local_name(child.tag) == name.lower():
+            return "".join(child.itertext()).strip()
+    return ""
+
+
+def collection_id_from_icon(icon_url: str) -> str:
+    marker = "/collection/"
+    lower = icon_url.lower()
+    at = lower.find(marker)
+    if at < 0:
+        return ""
+    parts = icon_url[at + len(marker):].split("/")
+    if len(parts) < 4 or not parts[3].isdigit() or len(parts[3]) < 5:
+        return ""
+    return parts[3]
+
+
+def write_json_guide(xml_path: Path, json_path: Path, generated_at: datetime) -> int:
+    """Publish compact flat JSON so Roku can decode the guide in one native parse."""
+    count = 0
+    temporary_path = json_path.with_suffix(json_path.suffix + ".tmp")
+    with xml_path.open("rb") as source, temporary_path.open("w", encoding="utf-8", newline="\n") as output:
+        output.write('{"generatedAt":')
+        json.dump(generated_at.astimezone(timezone.utc).isoformat(), output, ensure_ascii=False)
+        output.write(',"programmes":[\n')
+        first = True
+        iterator = ET.iterparse(source, events=("start", "end"))
+        root = None
+        for event, element in iterator:
+            if event == "start" and root is None:
+                root = element
+                continue
+            if event != "end" or local_name(element.tag) != "programme":
+                continue
+            start = parse_xmltv_time(element.attrib.get("start", ""))
+            stop = parse_xmltv_time(element.attrib.get("stop", ""))
+            channel_id = element.attrib.get("channel", "").strip()
+            if start is None or stop is None or stop <= start or not channel_id:
+                element.clear()
+                if root is not None:
+                    root.clear()
+                continue
+            title = child_text(element, "title") or "No information available"
+            if len(title) > 180:
+                title = title[:180]
+            description = child_text(element, "desc")
+            subtitle = child_text(element, "sub-title")
+            if not description or (len("".join(c for c in description if c.isdigit())) == 8 and subtitle):
+                description = subtitle or description
+            description = description[:600]
+            rating = "N/A"
+            episode = child_text(element, "episode-num") or "Live TV"
+            for child in element:
+                if local_name(child.tag) == "rating":
+                    rating = child_text(child, "value") or "N/A"
+                    break
+            rating = rating[:24]
+            episode = episode[:64]
+            icon_url = ""
+            for child in element:
+                if local_name(child.tag) == "icon":
+                    icon_url = child.attrib.get("src", "")
+                    break
+            collection_id = collection_id_from_icon(icon_url)
+            showcase_uri = ""
+            if collection_id and "/" in icon_url:
+                showcase_uri = icon_url.rsplit("/", 1)[0] + "/showcaseBanner_1920x1080.jpg"
+            record = {
+                "channel": channel_id,
+                "startUtc": int(start.timestamp() // 60),
+                "stopUtc": int(stop.timestamp() // 60),
+                "title": title,
+                "description": description,
+                "rating": rating,
+                "episode": episode,
+                "tivoCollectionId": collection_id,
+                "showcaseUri": showcase_uri,
+            }
+            if not first:
+                output.write(",\n")
+            json.dump(record, output, ensure_ascii=False, separators=(",", ":"))
+            first = False
+            count += 1
+            element.clear()
+            if root is not None:
+                root.clear()
+        output.write('\n]}\n')
+    temporary_path.replace(json_path)
+    return count
+
+
 def build(sources_path: Path, ids_path: Path, output_path: Path, now: datetime | None = None) -> dict[str, int]:
     source_entries = read_lines(sources_path)
     sources: list[str] = []
@@ -256,11 +350,16 @@ def build(sources_path: Path, ids_path: Path, output_path: Path, now: datetime |
             output.write("</tv>\n")
         temporary_output.replace(output_path)
 
+    json_path = output_path.with_name("guide.json")
+    json_programmes = write_json_guide(output_path, json_path, now)
+    print(f"JSON guide ready: {json_programmes} programmes -> {json_path}")
+
     return {
         "sources_configured": len(sources),
         "sources_valid": valid_sources,
         "channels": total_channels,
         "programmes": total_programmes,
+        "json_programmes": json_programmes,
     }
 
 
@@ -277,7 +376,8 @@ def main() -> int:
         return 1
     print(
         f"Guide ready: {stats['sources_valid']}/{stats['sources_configured']} valid sources, "
-        f"{stats['channels']} channel definitions, {stats['programmes']} programmes -> {args.output}"
+        f"{stats['channels']} channel definitions, {stats['programmes']} XML programmes, "
+        f"{stats['json_programmes']} JSON programmes -> {args.output.parent / 'guide.json'}"
     )
     return 0
 
