@@ -175,9 +175,9 @@ def collection_id_from_icon(icon_url: str) -> str:
     if at < 0:
         return ""
     parts = icon_url[at + len(marker):].split("/")
-    if len(parts) < 4 or not parts[3].isdigit() or len(parts[3]) < 5:
+    if len(parts) < 3 or not parts[2].isdigit() or len(parts[2]) < 5:
         return ""
-    return parts[3]
+    return parts[2]
 
 
 def write_json_guide(xml_path: Path, json_path: Path, generated_at: datetime) -> int:
