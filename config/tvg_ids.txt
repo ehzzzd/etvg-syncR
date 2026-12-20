@@ -1,0 +1,491 @@
+# Exact IDs supplied for the guide; edit this file as channels change.
+ETVONE
+WKAQ.us
+WAPA.us
+WIPR.us
+WSTE.us
+WLII.us
+WORO.us
+ontvtonight-69038546-wkaq-punto-2
+ontvtonight-69042675-wmtj
+WCBSDT.us
+WNBCDT.us
+WNYWDT.us
+WABCDT.us
+WPIX.us
+WWOR.us
+WXTV.us
+WNJU.us
+WLNYDT1.us
+WFUT.us
+WPIX2.us
+PBS.us
+PBS Kids.us
+WLIWDT2.us
+ION.us
+5e20b730f2f8d5003d739db7-66e0d0c4f70549a9bc1eceb0
+5e20b730f2f8d5003d739db7-688cf47e324d7b6bc116198d
+141ee5cd661897880f825e9fe8062b5e
+CHARGE.us
+Bounce TV.us
+USAJ3400001FM
+WCBS Start TV.us
+5e20b730f2f8d5003d739db7-66635fc0ca7b22f4c3a2d743
+Comet.us
+Dabl.us
+WZMEDT4HD.us
+Buzzr
+WNBC Cozi TV.us
+QVC
+HSN
+INFOETV
+HDPPV-TMP.us
+BOXEOHD-TMP.us
+ETVP1
+ETVP2
+ETVP3
+ETVP4
+ETVP5
+ETVP6
+ETVP7
+ETVP8
+ETVP9
+ETVP10
+ETVP11
+ETVP12
+DTVCinema134.us
+DTVCinema135.us
+DTVCinema136.us
+DTVCinema137.us
+DTVCinema138.us
+DTVCinema139.us
+DTVCinema140.us
+DTVCinema141.us
+DTVCinema142.us
+DTVCinema143.us
+DTVCinema144.us
+DTVCinema145.us
+DTVCinema146.us
+DTVCinema147.us
+DTVCinema148.us
+DTVCinema149.us
+DTVCinema150.us
+DTVCinema151.us
+DTVCinema152.us
+DTVCinema153.us
+DTVCinema154.us
+DTVCinema155.us
+DTVCinema156.us
+DTVCinema157.us
+DTVCinema158.us
+DTVCinema159.us
+DTVCinema160.us
+DTVCinema161.us
+DTVCinema162.us
+DTVCinema163.us
+DTVCinema164.us
+DTVCinema165.us
+DTVCinema166.us
+ETVOD
+ESPN.us
+ESPN News.us
+ESPNU.us
+ESPN2.us
+NFL Network.us
+MLB Network.us
+NHL Network.us
+NBA TV.us
+WAPADT2.pr
+166708
+5e20b730f2f8d5003d739db7-606605549dbfca002d2ae873
+5c01df1759ee03633e7b272c
+8346c21c4b5b032cca68a74933e7642b
+5ebc8688f3697d00072f7cf8
+roku-b6a492b04d7d534fa0e9e69380382d02
+5e20b730f2f8d5003d739db7-63b5df3f27159bc9de3062aa
+TennisChannel.us
+GolfChannel.us
+USBB400000145
+FoxSports1.us
+FoxSports2.us
+CBSSportsNetworkUSA.us
+5e9f2c05172a0f0007db4786
+I392.76950.schedulesdirect.org
+I873.76943.schedulesdirect.org
+5df975e2b27cf5000921c102
+60492fdd9989d30007ccd30a
+99951459
+14902
+67375
+50747
+68065
+I243.99509.schedulesdirect.org
+I233.14909.schedulesdirect.org
+10989
+58625
+68385
+59186
+USA Network (East).us
+Syfy (East).us
+5c3f8f12a93c2d61b9990a4e
+65652f7fc0fc88000883537a
+ontvtonight-69047074-turner-network-television-east
+ontvtonight-69043501-trutv-east
+ontvtonight-69046986-tbs-superstation-east
+ontvtonight-69046950-fx-east
+Comedy Central (East).us
+99951244
+70522
+Lifetime Television (East).us
+Lifetime Movies (East).us
+liberty-55-amc
+TCMEast.us
+FX Movie Channel.us
+ontvtonight-666275455-fxx-east
+59296
+Discovery Life Channel.us
+BBC America (East).us
+51529
+65492fc7056b9700088560b5
+57708
+VICETV.us
+15807
+49438
+11180
+DiscoveryChannelEast.us
+OWNEast.us
+TLCEast.us
+Motortrend.us
+57394
+67331
+57390
+65342
+60468
+78808
+The Disney Channel HDTV (East).us
+Disney Junior HDTV East.us
+Disney XD HDTV (East).us
+Discovery Family.us
+Cartoon Network (East).us
+Boomerang.us
+Nickelodeon (East).us
+Nick Jr..us
+Nicktoons Network (East).us
+TeenNick (East).us
+TVLandEast.us
+NewsNation HDTV.us
+FREEFORM-E.us
+HallmarkChannelEast.us
+HallmarkMoviesMysteriesEast.us
+HallmarkDrama.us
+628e685ba3811100070551a8
+99951331
+63236
+BETHerEast.us
+MTVEast.us
+MTV2East.us
+59444
+VH1East.us
+MTVLiveUSA.us
+MTVClassicEast.us
+Nick Music.us
+USAJ3000013FJ
+Mnet
+5e20b730f2f8d5003d739db7-60d4ede2b2fdec002c14113b
+AXSTV.us
+ETVNMX
+19037
+10161
+10162
+71799
+CNN.us
+HLN.us
+ontvtonight-69023101-ms-now
+CNBCWorld.us
+58718
+60179
+NBC News NOW
+5a6b92f6e22a617379789618
+5a28fbf15c135b51b3638e8bd02d6577
+USBB3200016HO
+16234
+5e20b730f2f8d5003d739db7-6151d74593dbf246f0843f01
+The Weather Channel.us
+I384.83098.schedulesdirect.org
+WGNDT.us
+KTLADT.us
+The CW.us
+Univision Network HDTV.us
+Univisión Network (Pacific).us
+Galavision HDTV (East).us
+Galavision - Pacific Feed (3004).us
+MegaTV.us
+Telemundo Network (East).us
+Telemundo Network (West).us
+TeleXitos.us
+UniMás (East).us
+UniMás HDTV (Pacific).us
+VE PLUS TV.pe
+UNIVERSO (East).us
+WAPA América.us
+5e20b730f2f8d5003d739db7-646d06c9b09f13b2d8af68d8
+5e20b730f2f8d5003d739db7-60089d98f682a3002c34829f
+NTN24USA.co
+CNN Español (3110).us
+76964
+60492d5522166000071a73c8
+61f94a2866401100074e9dee
+Telemundo.mx
+DCX.us
+Antena3Internacional.es
+WARNER CHANNEL HD.ec
+Star Channel.sv
+AXN.sv
+USA.ec
+TLC.sv
+Discovery Home & Health.sv
+I289.91919.schedulesdirect.org
+I408.17457.schedulesdirect.org
+Canal Space (República Dominicana).do
++2
+GOLDEN.mx
+I337.68317.schedulesdirect.org
+GOLDEN EDGE.mx
+FX HD.ec
+Canal Sony (República Dominicana).do
+-1
+I212.19385.schedulesdirect.org
+Canal Cinecanal (República Dominicana).do
+62401
+MTVLatinoSud.us
+WNETDT3.us
+40137
+XHTAMDT2.us
+XHABDT.us
+XHMTADT.us
+XHTAMDT.us
+15178
+I236.20286.schedulesdirect.org
+TELEFE.ar
+TVChile.cl
+TVN.cl
+Chilevision.cl
+AmericaTelevision.pe
+VENEVISION.ve
+RCN.co
+RcnNuestra.co
+CANAL 1.co
+Caracol.co
+CaracolTVInternacional.co
+Canal 5 de RepÃºblica Dominicana (Telemicro).do
+5e20b730f2f8d5003d739db7-5f5132e262fe160040f26c05
+I233.55980.schedulesdirect.org
+5e20b730f2f8d5003d739db7-5f5132e362fe160040f26c0a
+5e20b730f2f8d5003d739db7-5f5132e362fe160040f26c0f
+I204.37232.schedulesdirect.org
+UNT-LAT.us
+5cf96cc422df39f1a338d165
+Pasiones.pa
+99991748
+Antena 3.es
+StarTVE.mx
+LA 1.es
+LA 2.es
+Cuatro.es
+Telecinco.es
+TVGalicia.es
+DISNEY CHANNEL HD.ec
+DISNEY JUNIOR.ec
+CartoonNetworkLatinAmerica.us
+NICK HD.ec
+NICK JR.ec
+bitMeLatinAmerica.mx.uy
+5ff608e60e2996000768c366
+CHAVO24
+I673.75951.schedulesdirect.org
+72189
+FoxSportsLatinAmerica.us
+FoxSports2LatinAmerica.us
+FoxSports3LatinAmerica.us
+71914
+ETVPPV1
+SkySports24.mx
+ETVPPV3
+NBALeaguePass1.ca
+liberty-646-team1
+liberty-647-team2
+liberty-648-team3
+liberty-649-team4
+liberty-650-team5
+liberty-651-team6
+liberty-652-team7
+liberty-653-team8
+liberty-654-team9
+liberty-655-tea10
+liberty-630-game1
+liberty-631-game2
+liberty-632-game3
+liberty-633-game4
+liberty-634-game5
+liberty-635-game6
+liberty-636-game7
+liberty-637-game8
+liberty-638-game9
+liberty-639-gme10
+liberty-640-gme11
+liberty-641-gme12
+liberty-642-gme13
+liberty-643-gme14
+INFOTV1
+HBOHD-E.us
+liberty-401-hbohthd
+liberty-402-hbodrhd
+liberty-400-hbohd
+liberty-405-hbochd
+liberty-406-hbomvhd
+liberty-404-hbolahd
+MAXHD-E.us
+Cinemax (West).us
+MAXHITSHD-E.us
+MAXACT-E.us
+MAXCLASSHD-E.us
+CINEMAXHD.us
+STARZHD-E.us
+STARZKHD-E.us
+STARZCMHD-E.us
+STARZEDHD-E.us
+STARZBKHD-E.us
+STARZCINHD-E.us
+ENCHD-E.us
+ENCCLASS-E.us
+ENCWEST-E.us
+ENCSUS-E.us
+ENCBLACK-E.us
+ENCACT-E.us
+ENCFAM-E.us
+STARZ ENCORE Español.us
+PARSHOHD-E.us
+SHO2HD-E.us
+SHOBETHD-E.us
+SHOXHD-E.us
+SHOSCHD-E.us
+SHONEXTHD-E.us
+SHOWOMENHD-E.us
+I553.35329.schedulesdirect.org
+I555.60951.schedulesdirect.org
+5e20b730f2f8d5003d739db7-661fca34414d94009d1206ec
+99951251
+71280
+46710
+HDNetMovies.us
+SonyMovies.us
+CineSony.us
+UniversalPremiere.mx
+UniversalCinema.mx
+UniversalComedy.mx
+UniversalCrime.mx
+UniversalReality.mx
+GoldenPremier.co
+GoldenPremier2.mx
+AZCinema.mx
+58532
+61469
+84542
+46737
+Big Ten Network.us
+SEC Network.us
+ACC Network HD.us
+FanDuel TV.us
+FanDuel Sports Network Sun.us
+FanDuel Sports Network Floria.us
+FanDuel Sports Network West.us
+FanDuel Sports Network Ohio.us
+FanDuel Sports Network Southwest.us
+NewEnglandSportsNetwork.us
+NewEnglandSportsNetworkPlus.us
+46275
+SNY.us
+TSN1.ca
+TSN2.ca
+TSN3.ca
+TSN4.ca
+TSN5.ca
+Stingray Hit List
+Stingray Hot Country
+Stingray Classic Rock
+Stingray Rock Alternative
+Stingray Pop Adult
+Stingray Urban Beats
+Stingray Flashback 70s
+Stingray Everything 80s
+Stingray Today's Latin Pop
+Ambiance
+Karaoke
+KIIS-FM
+WKAQ-AM
+WABA-AM
+WAEH
+WTOK-FM
+WFID-FM
+WAEL-FM
+WPRM-FM
+WKAQ-FM
+WXLX-FM
+CNN International.us
+TBS1.jp
+TBS2.jp
+Animax.jp
+WOWOWcinema.jp
+SBS
+SBS International
+MBC
+MBC America (Korean).ca
+KBS1
+KBS2
+KBSKorea.kr
+KBS World HD.my
+KEMS.(KICU-DT2).San.Jose,.CA.us
+JTBC
+tvN
+TBS TV
+5e20b730f2f8d5003d739db7-5eea605474085f0040ddc767
+roku-c4bdfe6fd751590e9d096b5de264bba1
+USBB2900001P9
+roku-ed1ad60fa9a05f34bf5d4e8b09460d6b
+roku-3d0850b8428c5d94a3793e4c5f1f8d34
+5e20b730f2f8d5003d739db7-60d4eddab2fdec002c141131
+28452
+GloboRJ.br
+GloboNews.br
+SBT.br
+CNNBrasil.br
+CBLTDT.ca
+CITY Toronto, ON.ca
+CTV (CFTO) Toronto, ON.ca
+CIIIDT.ca
+WBZDT1.us
+WCVBDT1.us
+WHDHDT1.us
+nbc10wbts.us
+WFXTDT1.us
+cw.us
+WRIWCD1.us
+WFORDT.us
+WTVJDT.us
+WSVNDT.us
+WPLGDT.us
+ABC.us
+ontvtonight-69043310-wnbc
+WORADT.us
+WSJX-LD.us
+WSEEDT-PRHD.us
+TELECINCO WORA DT4 MAYAGUEZ PUERTO RICO.pr
+ETVXTR1
+ETVXTR2
+ETVXTR3
+ETVXTR4
+ETVXTR5
+ETVXTR6
+ETVXTR7
+ETVTEST
+ETVNEWS
