@@ -8,5 +8,3 @@ https://github.com/BuddyChewChew/xumo-playlist-generator/raw/refs/heads/main/pla
 https://www.open-epg.com/files/canada.xml
 https://www.open-epg.com/files/peru.xml
 https://github.com/ehzzzd/ETV/raw/refs/heads/main/EPG/ETVGUIDE.xml
-https://github.com/ehzzzd/etvg3bu/raw/refs/heads/main/epg.xml.gz
-https://github.com/ehzzzd/etvg2bu/raw/refs/heads/main/guide.xml
