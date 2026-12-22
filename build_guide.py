@@ -7,6 +7,7 @@ import concurrent.futures
 import gzip
 import json
 import os
+import re
 import shutil
 import tempfile
 import urllib.error
@@ -20,8 +21,12 @@ DEFAULT_SOURCES = ROOT / "config" / "sources.txt"
 DEFAULT_IDS = ROOT / "config" / "tvg_ids.txt"
 DEFAULT_OUTPUT = ROOT / "site" / "guide.xml"
 PAST_HOURS = 6
-FUTURE_HOURS = 18
+# Keep ~30h ahead so tomorrow's grid is never cut short; feeds that only
+# publish ~14-30h ahead simply end earlier, but nothing available is dropped.
+FUTURE_HOURS = 30
 MAX_DOWNLOAD_WORKERS = 4
+BARE_AMPERSAND = re.compile(rb"&(?!(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);)")
+INVALID_XML_CHARS = re.compile(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
 
 def read_lines(path: Path) -> list[str]:
@@ -86,6 +91,23 @@ def download_one(index: int, url: str, destination: Path) -> tuple[int, Path | N
         return index, None, type(exc).__name__
 
 
+def sanitize_xmltv(source_path: Path) -> Path:
+    """Write a parseable copy of a malformed XMLTV file and return its path.
+
+    Some public feeds ship invalid XML (a bare '&' in a title, stray control
+    characters). Escape/strip those so a single bad feed does not lose the
+    channels it carries.
+    """
+    destination = source_path.with_name(source_path.name + ".sanitized")
+    data = source_path.read_bytes()
+    if data[:2] == b"\x1f\x8b":
+        data = gzip.decompress(data)
+    data = BARE_AMPERSAND.sub(b"&amp;", data)
+    data = INVALID_XML_CHARS.sub(b"", data)
+    destination.write_bytes(data)
+    return destination
+
+
 def process_source(
     source_path: Path,
     target_ids: set[str],
@@ -96,6 +118,42 @@ def process_source(
     previously_seen_channels: set[str],
 ) -> dict[str, object]:
     """Stream one XMLTV file, retaining exact-ID channels/programmes only."""
+    try:
+        return _stream_source(
+            source_path,
+            target_ids,
+            window_start,
+            window_end,
+            channel_output,
+            programme_output,
+            previously_seen_channels,
+        )
+    except ET.ParseError as exc:
+        print(f"malformed XMLTV ({exc}); sanitizing and retrying")
+        repaired = sanitize_xmltv(source_path)
+        try:
+            return _stream_source(
+                repaired,
+                target_ids,
+                window_start,
+                window_end,
+                channel_output,
+                programme_output,
+                previously_seen_channels,
+            )
+        finally:
+            repaired.unlink(missing_ok=True)
+
+
+def _stream_source(
+    source_path: Path,
+    target_ids: set[str],
+    window_start: datetime,
+    window_end: datetime,
+    channel_output: Path,
+    programme_output: Path,
+    previously_seen_channels: set[str],
+) -> dict[str, object]:
     channel_count = 0
     programme_count = 0
     matched_channel_ids: set[str] = set()
@@ -254,7 +312,14 @@ def write_json_guide(xml_path: Path, json_path: Path, generated_at: datetime) ->
     return count
 
 
-def build(sources_path: Path, ids_path: Path, output_path: Path, now: datetime | None = None) -> dict[str, int]:
+def build(
+    sources_path: Path,
+    ids_path: Path,
+    output_path: Path,
+    now: datetime | None = None,
+    past_hours: int = PAST_HOURS,
+    future_hours: int = FUTURE_HOURS,
+) -> dict[str, int]:
     source_entries = read_lines(sources_path)
     sources: list[str] = []
     for entry in source_entries:
@@ -277,8 +342,12 @@ def build(sources_path: Path, ids_path: Path, output_path: Path, now: datetime |
     if now.tzinfo is None:
         now = now.replace(tzinfo=timezone.utc)
     now = now.astimezone(timezone.utc)
-    window_start = now - timedelta(hours=PAST_HOURS)
-    window_end = now + timedelta(hours=FUTURE_HOURS)
+    window_start = now - timedelta(hours=past_hours)
+    window_end = now + timedelta(hours=future_hours)
+    print(
+        f"guide window: {window_start:%Y-%m-%d %H:%M} UTC -> {window_end:%Y-%m-%d %H:%M} UTC "
+        f"(-{past_hours}h / +{future_hours}h)"
+    )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     total_channels = 0
@@ -322,7 +391,8 @@ def build(sources_path: Path, ids_path: Path, output_path: Path, now: datetime |
                     seen_channel_ids,
                 )
             except Exception as exc:
-                print(f"source {index + 1}/{len(sources)} invalid XMLTV ({type(exc).__name__}); skipped")
+                detail = f"{type(exc).__name__}: {exc}"
+                print(f"source {index + 1}/{len(sources)} invalid XMLTV ({detail[:200]}); skipped")
                 continue
 
             valid_sources += 1
@@ -368,9 +438,27 @@ def main() -> int:
     parser.add_argument("--sources", type=Path, default=DEFAULT_SOURCES)
     parser.add_argument("--ids", type=Path, default=DEFAULT_IDS)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument(
+        "--past-hours",
+        type=int,
+        default=PAST_HOURS,
+        help=f"hours of past programmes to keep (default {PAST_HOURS})",
+    )
+    parser.add_argument(
+        "--future-hours",
+        type=int,
+        default=FUTURE_HOURS,
+        help=f"hours of future programmes to keep (default {FUTURE_HOURS})",
+    )
     args = parser.parse_args()
     try:
-        stats = build(args.sources, args.ids, args.output)
+        stats = build(
+            args.sources,
+            args.ids,
+            args.output,
+            past_hours=args.past_hours,
+            future_hours=args.future_hours,
+        )
     except Exception as exc:
         print(f"ERROR: {exc}")
         return 1
