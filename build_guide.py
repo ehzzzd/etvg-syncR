@@ -271,6 +271,12 @@ def write_json_guide(xml_path: Path, json_path: Path, generated_at: datetime) ->
             if not description or (len("".join(c for c in description if c.isdigit())) == 8 and subtitle):
                 description = subtitle or description
             description = description[:600]
+            categories: list[str] = []
+            for child in element:
+                if local_name(child.tag) == "category":
+                    value = "".join(child.itertext()).strip()[:40]
+                    if value and value not in categories:
+                        categories.append(value)
             rating = "N/A"
             episode = child_text(element, "episode-num") or "Live TV"
             for child in element:
@@ -294,6 +300,8 @@ def write_json_guide(xml_path: Path, json_path: Path, generated_at: datetime) ->
                 "stopUtc": int(stop.timestamp() // 60),
                 "title": title,
                 "description": description,
+                "category": categories[0] if categories else "",
+                "categories": categories,
                 "rating": rating,
                 "episode": episode,
                 "tivoCollectionId": collection_id,
