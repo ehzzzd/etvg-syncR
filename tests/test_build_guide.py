@@ -46,6 +46,43 @@ class BuildGuideTests(unittest.TestCase):
         parsed = parse_xmltv_time("20261207080000 -0400")
         self.assertEqual(parsed, datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc))
 
+    def test_default_window_covers_the_next_day(self):
+        from build_guide import FUTURE_HOURS
+
+        self.assertGreaterEqual(
+            FUTURE_HOURS,
+            30,
+            "the guide must keep programmes for the whole next day",
+        )
+
+    def test_repairs_malformed_source_and_keeps_programme(self):
+        """A bare '&' (as in ETVGUIDE.xml) must not lose the whole source."""
+        now = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+        xml = '''<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+<tv>
+  <channel id="Wanted.ID"><display-name>Wanted</display-name></channel>
+  <programme start="20261207130000 +0000" stop="20261207140000 +0000" channel="Wanted.ID"><title>Music & Throwbacks</title></programme>
+</tv>'''
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "feed.xml"
+            source.write_text(xml, encoding="utf-8")
+            channel_fragment = root / "channels.part"
+            programme_fragment = root / "programmes.part"
+            stats = process_source(
+                source,
+                {"wanted.id"},
+                now.replace(hour=6),
+                now.replace(hour=18),
+                channel_fragment,
+                programme_fragment,
+                set(),
+            )
+            self.assertEqual(stats["channels"], 1)
+            self.assertEqual(stats["programmes"], 1)
+            programmes_xml = ET.fromstring("<tv>" + programme_fragment.read_text() + "</tv>")
+            self.assertEqual(programmes_xml[0].findtext("title"), "Music & Throwbacks")
+
 
 if __name__ == "__main__":
     unittest.main()
