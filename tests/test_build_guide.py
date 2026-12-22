@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -82,6 +83,29 @@ class BuildGuideTests(unittest.TestCase):
             self.assertEqual(stats["programmes"], 1)
             programmes_xml = ET.fromstring("<tv>" + programme_fragment.read_text() + "</tv>")
             self.assertEqual(programmes_xml[0].findtext("title"), "Music & Throwbacks")
+
+    def test_json_guide_publishes_xmltv_categories(self):
+        from build_guide import write_json_guide
+
+        now = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
+        xml = '''<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+<tv>
+  <programme start="20261207130000 +0000" stop="20261207140000 +0000" channel="Wanted.ID"><title>Game</title><category lang="en">Sports</category><category lang="en">Football</category></programme>
+  <programme start="20261207150000 +0000" stop="20261207160000 +0000" channel="Wanted.ID"><title>No genre</title></programme>
+</tv>'''
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            xml_path = root / "guide.xml"
+            xml_path.write_text(xml, encoding="utf-8")
+            json_path = root / "guide.json"
+            count = write_json_guide(xml_path, json_path, now)
+            self.assertEqual(count, 2)
+            programmes = json.loads(json_path.read_text(encoding="utf-8"))["programmes"]
+            first, second = programmes
+            self.assertEqual(first["category"], "Sports")
+            self.assertEqual(first["categories"], ["Sports", "Football"])
+            self.assertEqual(second["category"], "")
+            self.assertEqual(second["categories"], [])
 
 
 if __name__ == "__main__":
