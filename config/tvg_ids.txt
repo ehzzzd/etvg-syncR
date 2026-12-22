@@ -216,22 +216,22 @@ WGNDT.us
 KTLADT.us
 The CW.us
 Univision Network HDTV.us
-Univisión Network (Pacific).us
+UnivisiÃ³n Network (Pacific).us
 Galavision HDTV (East).us
 Galavision - Pacific Feed (3004).us
 MegaTV.us
 Telemundo Network (East).us
 Telemundo Network (West).us
 TeleXitos.us
-UniMás (East).us
-UniMás HDTV (Pacific).us
+UniMÃ¡s (East).us
+UniMÃ¡s HDTV (Pacific).us
 VE PLUS TV.pe
 UNIVERSO (East).us
-WAPA América.us
+WAPA AmÃ©rica.us
 5e20b730f2f8d5003d739db7-646d06c9b09f13b2d8af68d8
 5e20b730f2f8d5003d739db7-60089d98f682a3002c34829f
 NTN24USA.co
-CNN Español (3110).us
+CNN EspaÃ±ol (3110).us
 76964
 60492d5522166000071a73c8
 61f94a2866401100074e9dee
@@ -246,16 +246,16 @@ TLC.sv
 Discovery Home & Health.sv
 I289.91919.schedulesdirect.org
 I408.17457.schedulesdirect.org
-Canal Space (República Dominicana).do
+Canal Space (RepÃºblica Dominicana).do
 +2
 GOLDEN.mx
 I337.68317.schedulesdirect.org
 GOLDEN EDGE.mx
 FX HD.ec
-Canal Sony (República Dominicana).do
+Canal Sony (RepÃºblica Dominicana).do
 -1
 I212.19385.schedulesdirect.org
-Canal Cinecanal (República Dominicana).do
+Canal Cinecanal (RepÃºblica Dominicana).do
 62401
 MTVLatinoSud.us
 WNETDT3.us
@@ -277,7 +277,7 @@ RcnNuestra.co
 CANAL 1.co
 Caracol.co
 CaracolTVInternacional.co
-Canal 5 de RepÃºblica Dominicana (Telemicro).do
+Canal 5 de RepÃƒÂºblica Dominicana (Telemicro).do
 5e20b730f2f8d5003d739db7-5f5132e262fe160040f26c05
 I233.55980.schedulesdirect.org
 5e20b730f2f8d5003d739db7-5f5132e362fe160040f26c0a
@@ -363,7 +363,7 @@ ENCSUS-E.us
 ENCBLACK-E.us
 ENCACT-E.us
 ENCFAM-E.us
-STARZ ENCORE Español.us
+STARZ ENCORE EspaÃ±ol.us
 PARSHOHD-E.us
 SHO2HD-E.us
 SHOBETHD-E.us
@@ -489,3 +489,78 @@ ETVXTR6
 ETVXTR7
 ETVTEST
 ETVNEWS
+# All channels from ehzzzd/etvg epg.xml (added so the full feed is published)
+NY1NEWHD.us
+YESTV.us
+WLNY-2.us
+GALA-E.us
+NFLNETRZHD.us
+HBOHITSHD-E.us
+HBODRAMAHD-E.us
+HBOCHD-E.us
+HBOMOVIEHD-E.us
+HLH-LAT.us
+MAXOD.us
+SHOFAM-E.us
+MGM+HD-E.us
+MGM+HD-W.us
+MGM+HITSHD-E.us
+MGM+MRQHD-E.us
+MGM+DI.us
+PLEXHD-E.us
+INDIPXHD.us
+RETRPXHD.us
+FLIXHD-E.us
+SUNHD-E.us
+GAME-1.us
+GAME-2.us
+GAME-3.us
+GAME-4.us
+GAME-5.us
+GAME-6.us
+GAME-7.us
+GAME-8.us
+GAME-9.us
+GAME10.us
+GAME11.us
+GAME12.us
+GAME13.us
+GAME14.us
+TEAM1.us
+TEAM2.us
+TEAM3.us
+TEAM4.us
+TEAM5.us
+TEAM6.us
+TEAM7.us
+TEAM8.us
+TEAM9.us
+TEAM100.us
+WAPA-A.us
+ANR-LAT.us
+TR3s-E.us
+TELEMUUS.us
+TG5-LAT.us
+WWORDT3.us
+WNJUDT2.us
+KBSW.us
+MBCAMERICA.us
+WSEEDT-PR.us
+FX-E.us
+USA-E.us
+TNT-E.us
+AMC-E.us
+truTV-E.us
+FXX-E.us
+TLC-E.us
+UNVSO-E.us
+WKAQDT2.us
+DHL.us
+DCK.us
+FXMOVIE.us
+API.us
+DKLHD.us
+WKAQDT3.us
+EWTNSP.us
+EWTN.us
+WMTJ.us
