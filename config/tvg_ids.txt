@@ -335,6 +335,12 @@ liberty-642-gme13
 liberty-643-gme14
 INFOTV1
 HBOHD-E.us
+HBOHD-E.us
+HBOHITSHD-E.us
+HBODRAMAHD-E.us
+HBOCHD-E.us
+HBOMOVIEHD-E.us
+HLH-LAT.us
 liberty-401-hbohthd
 liberty-402-hbodrhd
 liberty-400-hbohd
