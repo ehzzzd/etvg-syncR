@@ -501,7 +501,7 @@ TEAM6.us
 TEAM7.us
 TEAM8.us
 TEAM9.us
-TEAM10.us
+TEAM100.us
 GAME-1.us
 GAME-2.us
 GAME-3.us
